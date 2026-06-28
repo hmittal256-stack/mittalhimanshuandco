@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mittal Himanshu &amp; Co. — Chartered Accountants</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0C2340;
+    --gold: #B8963E;
+    --gold-light: #e8c97a;
+    --gold-pale: rgba(184,150,62,0.12);
+    --gold-border: rgba(184,150,62,0.3);
+    --white: #ffffff;
+    --off-white: #f9f9f7;
+    --light-gray: #f4f4f2;
+    --border: rgba(0,0,0,0.1);
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --radius: 8px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: var(--text-primary); background: #fff; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    border-bottom: 0.5px solid var(--border);
+    background: #fff;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .ca-badge {
+    width: 34px; height: 34px; background: var(--navy); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .ca-badge span { font-size: 13px; font-weight: 700; color: var(--gold-light); letter-spacing: -.5px; }
+  .nav-name { font-size: 15px; font-weight: 600; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 13px; color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--text-primary); }
+  .btn-gold {
+    background: var(--gold); color: #fff; border: none;
+    padding: 10px 22px; border-radius: var(--radius);
+    font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-gold:hover { background: #9a7a30; }
+  .btn-outline-w {
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,0.45);
+    padding: 10px 22px; border-radius: var(--radius);
+    font-size: 14px; cursor: pointer; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-outline-w:hover { background: rgba(255,255,255,0.08); }
+
+  /* SECTIONS */
+  section { padding: 72px 48px; }
+  .sec-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .gold-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 96px 48px 80px; }
+  .hero h1 { font-size: 46px; font-weight: 600; color: #fff; line-height: 1.18; max-width: 600px; margin-bottom: 22px; }
+  .hero h1 span { color: var(--gold-light); }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.62); max-width: 520px; line-height: 1.8; margin-bottom: 40px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(5,1fr);
+    max-width: 640px; margin-top: 60px;
+    border: 1px solid rgba(184,150,62,0.2); border-radius: 12px; overflow: hidden;
+  }
+  .stat-item { padding: 22px 14px; text-align: center; border-right: 1px solid rgba(184,150,62,0.2); }
+  .stat-item:last-child { border-right: none; }
+  .stat-item .num { font-size: 26px; font-weight: 600; color: var(--gold-light); }
+  .stat-item .lbl { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 5px; }
+
+  /* ABOUT */
+  .about { background: #f9f9f7; }
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 52px; align-items: start; }
+  .about h2 { font-size: 28px; font-weight: 600; margin-bottom: 18px; line-height: 1.28; }
+  .about p { font-size: 15px; color: var(--text-secondary); line-height: 1.85; margin-bottom: 14px; }
+  .pull-quote { border-left: 3px solid var(--gold); padding-left: 18px; margin-top: 24px; }
+  .pull-quote p { font-size: 15px; font-style: italic; color: var(--text-secondary); line-height: 1.7; }
+  .pull-quote .attr { font-size: 12px; color: var(--gold); font-weight: 600; margin-top: 10px; font-style: normal; letter-spacing: .04em; }
+  .info-box { border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .info-row { padding: 20px 22px; border-bottom: 0.5px solid var(--border); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row-label { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+  .value-list { display: flex; flex-direction: column; gap: 9px; }
+  .value-item { display: flex; gap: 10px; align-items: flex-start; }
+  .value-item p { font-size: 14px; color: var(--text-secondary); }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tech-pill { font-size: 12px; background: #f0f0ee; border: 0.5px solid var(--border); padding: 4px 12px; border-radius: 20px; color: var(--text-secondary); }
+
+  /* SERVICES */
+  .services { background: #fff; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 36px; }
+  .svc-card { background: #fff; border: 0.5px solid var(--border); border-radius: 12px; padding: 24px 20px; }
+  .svc-card.highlight { border-top: 2px solid var(--gold); }
+  .svc-icon { width: 42px; height: 42px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+  .svc-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 7px; }
+  .svc-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+  .svc-note { margin-top: 16px; background: #f9f9f7; border: 0.5px solid var(--border); border-radius: 12px; padding: 16px 20px; display: flex; gap: 10px; align-items: center; }
+  .svc-note i { font-size: 18px; color: var(--gold); flex-shrink: 0; }
+  .svc-note p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+  .svc-note strong { color: var(--text-primary); }
+
+  /* TEAM */
+  .team { background: #f9f9f7; }
+  .team h2 { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+  .team > p { font-size: 15px; color: var(--text-secondary); margin-bottom: 36px; }
+  .partner-card { background: #fff; border: 0.5px solid var(--border); border-radius: 12px; padding: 26px 24px; margin-bottom: 16px; border-color: rgba(184,150,62,0.3); }
+  .partner-header { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .avatar { width: 54px; height: 54px; border-radius: 50%; background: var(--navy); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; font-weight: 600; color: var(--gold-light); }
+  .avatar.sm { width: 44px; height: 44px; font-size: 12px; background: rgba(184,150,62,0.1); border: 1px solid rgba(184,150,62,0.3); color: var(--gold); }
+  .partner-info { flex: 1; min-width: 200px; }
+  .partner-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .partner-name { font-size: 17px; font-weight: 600; }
+  .gold-badge {
+    display: inline-block; background: rgba(184,150,62,0.12); color: var(--gold);
+    border: 0.5px solid rgba(184,150,62,0.35); font-size: 11px; font-weight: 600;
+    padding: 3px 11px; border-radius: 20px;
+  }
+  .gray-badge {
+    display: inline-block; background: #f0f0ee; color: var(--text-secondary);
+    border: 0.5px solid var(--border); font-size: 11px;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .partner-bio { font-size: 13px; color: var(--text-secondary); line-height: 1.85; margin-bottom: 14px; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag { font-size: 12px; border: 0.5px solid var(--border); padding: 3px 10px; border-radius: 20px; color: var(--text-secondary); }
+  .advisor-card { background: #fff; border: 0.5px solid rgba(184,150,62,0.2); border-radius: 12px; padding: 22px 24px; margin-bottom: 28px; }
+  .wider-team-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .team-mini { background: #fff; border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: flex-start; gap: 12px; }
+  .mini-avatar { width: 38px; height: 38px; border-radius: 50%; background: #f0f0ee; border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+  .mini-info p:first-child { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+  .mini-info p:nth-child(2) { font-size: 12px; color: var(--text-muted); }
+  .mini-info p:nth-child(3) { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+  .more-card { background: #f9f9f7; border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; justify-content: center; }
+  .more-card p { font-size: 12px; color: var(--gold); font-weight: 600; text-align: center; }
+
+  /* INDUSTRIES */
+  .industries { background: var(--navy); }
+  .industries h2 { font-size: 28px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .industries > p { font-size: 15px; color: rgba(255,255,255,0.5); margin-bottom: 36px; max-width: 480px; line-height: 1.75; }
+  .ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+  .ind-card { border: 0.5px solid rgba(184,150,62,0.2); border-radius: 12px; padding: 20px 18px; background: rgba(255,255,255,0.03); }
+  .ind-card i { font-size: 20px; color: var(--gold-light); margin-bottom: 10px; display: block; }
+  .ind-card h4 { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .ind-card p { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+  .clients-bar { margin-top: 20px; border: 0.5px solid rgba(184,150,62,0.2); border-radius: 12px; padding: 18px 24px; }
+  .clients-bar p.lbl { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); margin-bottom: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .clients-list { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .clients-list span { font-size: 14px; color: rgba(255,255,255,0.7); }
+  .clients-list .dot { color: rgba(184,150,62,0.4); }
+
+  /* CONTACT */
+  .contact { background: #f9f9f7; }
+  .contact h2 { font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 8px; }
+  .contact > p { font-size: 15px; color: var(--text-secondary); text-align: center; margin-bottom: 36px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; max-width: 760px; margin: 0 auto 28px; }
+  .contact-card { background: #fff; border: 0.5px solid var(--border); border-radius: 12px; padding: 22px 20px; text-align: center; }
+  .contact-card h4 { font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+  .contact-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+  .contact-card a { font-size: 13px; color: var(--text-secondary); text-decoration: none; }
+  .contact-card a:hover { color: var(--gold); }
+  .contact-btn-wrap { text-align: center; }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 36px 48px; border-top: 1px solid rgba(184,150,62,0.18); }
+  .footer-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-brand-text p:first-child { font-size: 15px; font-weight: 600; color: #fff; }
+  .footer-brand-text p:last-child { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 3px; }
+  .footer-col p:first-child { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 5px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  .footer-col p, .footer-col a { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; text-decoration: none; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: .04em; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 52px 20px; }
+    .hero { padding: 64px 20px 52px; }
+    .hero h1 { font-size: 32px; }
+    .stats-bar { grid-template-columns: repeat(3,1fr); max-width: 100%; }
+    .stat-item:nth-child(4), .stat-item:nth-child(5) { border-top: 1px solid rgba(184,150,62,0.2); }
+    footer { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="ca-badge"><span>CA</span></div>
+    <p class="nav-name">Mittal Himanshu &amp; Co.</p>
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#team">Our team</a>
+    <a href="#industries">Industries</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="btn-gold">Get in touch</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Beyond compliance.<br><span>Driving growth.</span></h1>
+  <p>A full-service chartered accountancy firm with 20+ professionals — specialising in payroll, accounting, financial advisory, audit, internal audit, RCM compliance, and process workflow design for businesses across India.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-gold">Schedule a consultation</a>
+    <a href="#services" class="btn-outline-w">Explore our services</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item"><p class="num">20+</p><p class="lbl">Professionals</p></div>
+    <div class="stat-item"><p class="num">5+</p><p class="lbl">Years of practice</p></div>
+    <div class="stat-item"><p class="num">300+</p><p class="lbl">Clients served</p></div>
+    <div class="stat-item"><p class="num">8+</p><p class="lbl">Practice areas</p></div>
+    <div class="stat-item"><p class="num">MNC</p><p class="lbl">Ready expertise</p></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <p class="sec-label">The firm</p>
+  <div class="about-grid">
+    <div>
+      <h2>A full-service advisory practice built for India's growth story</h2>
+      <p>Mittal Himanshu &amp; Co. is a premier chartered accountancy firm based in New Delhi, with a dedicated team of over 20 qualified professionals — Chartered Accountants, Company Secretaries, indirect tax experts, and financial advisors.</p>
+      <p>We are specialists in payroll management, accounting outsourcing, financial advisory, statutory and internal audit, RCM compliance, and end-to-end business process and workflow design — serving startups, SMEs, corporates, and multinationals.</p>
+      <div class="pull-quote">
+        <p>"Making compliance simple, so your business can grow without hurdles."</p>
+        <p class="attr">— CA Himanshu Mittal, Managing Partner</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-row">
+        <p class="info-row-label">Our core values</p>
+        <div class="value-list">
+          <div class="value-item"><div class="gold-dot"></div><p>Integrity and transparency in every engagement</p></div>
+          <div class="value-item"><div class="gold-dot"></div><p>Excellence without compromise</p></div>
+          <div class="value-item"><div class="gold-dot"></div><p>Tailored solutions for every client's unique needs</p></div>
+          <div class="value-item"><div class="gold-dot"></div><p>Reliable support — always just a call away</p></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <p class="info-row-label">Our mission</p>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.8;">To deliver reliable, transparent, and client-focused financial and compliance solutions that ensure peace of mind, foster trust, and enable businesses to focus on growth.</p>
+      </div>
+      <div class="info-row">
+        <p class="info-row-label">Technology platforms</p>
+        <div class="tech-pills">
+          <span class="tech-pill">Tally Prime</span>
+          <span class="tech-pill">SAP</span>
+          <span class="tech-pill">QuickBooks</span>
+          <span class="tech-pill">GSTN Portal</span>
+          <span class="tech-pill">MCA21</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <p class="sec-label" style="text-align:center;">Practice areas</p>
+  <h2 style="font-size:28px;font-weight:600;text-align:center;margin-bottom:8px;">Comprehensive solutions under one roof</h2>
+  <p style="font-size:15px;color:var(--text-secondary);text-align:center;max-width:480px;margin:0 auto;">From day-to-day accounting to complex audit and workflow engineering — all under one firm.</p>
+  <div class="services-grid">
+    <div class="svc-card highlight">
+      <div class="svc-icon" style="background:#FAEEDA;"><i class="ti ti-users" style="color:#854F0B;"></i></div>
+      <h3>Payroll and HR compliance</h3>
+      <p>End-to-end payroll processing, TDS on salary, PF, ESI, professional tax, Form 16, and all employee-related statutory filings. Accurate, timely, and fully compliant.</p>
+    </div>
+    <div class="svc-card highlight">
+      <div class="svc-icon" style="background:#EAF3DE;"><i class="ti ti-book" style="color:#3B6D11;"></i></div>
+      <h3>Accounting and bookkeeping</h3>
+      <p>Accurate bookkeeping, ledger management, MIS reports, bank reconciliation, AP/AR, financial statements, and month-end closing on Tally, SAP, and QuickBooks.</p>
+    </div>
+    <div class="svc-card highlight">
+      <div class="svc-icon" style="background:#E6F1FB;"><i class="ti ti-chart-line" style="color:#185FA5;"></i></div>
+      <h3>Financial advisory and CFO services</h3>
+      <p>Budgeting, forecasting, cash flow management, investor reporting, financial modelling, fundraising support, and strategic CFO advisory for growth-stage businesses.</p>
+    </div>
+    <div class="svc-card highlight">
+      <div class="svc-icon" style="background:#EEEDFE;"><i class="ti ti-clipboard-check" style="color:#534AB7;"></i></div>
+      <h3>Statutory and internal audit</h3>
+      <p>Independent statutory audits under Companies Act, risk-based internal audits, process audits, control gap analysis, and management reporting to strengthen organisational integrity.</p>
+    </div>
+    <div class="svc-card highlight">
+      <div class="svc-icon" style="background:#E1F5EE;"><i class="ti ti-refresh" style="color:#0F6E56;"></i></div>
+      <h3>RCM compliance</h3>
+      <p>End-to-end Reverse Charge Mechanism management — vendor classification, liability computation, ITC eligibility, and filing under GST.</p>
+    </div>
+    <div class="svc-card highlight">
+      <div class="svc-icon" style="background:#FAECE7;"><i class="ti ti-sitemap" style="color:#993C1D;"></i></div>
+      <h3>Workflow and process design</h3>
+      <p>Business process mapping, SOPs, internal control frameworks, financial workflow design, and process optimisation for scalable, audit-ready operations.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#E6F1FB;"><i class="ti ti-receipt-tax" style="color:#185FA5;"></i></div>
+      <h3>Direct taxation</h3>
+      <p>ITR filing, tax planning, scrutiny assessments, TDS compliance, ITAT representation, and international taxation including DTAA and Form 15CA/CB.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#EAF3DE;"><i class="ti ti-file-invoice" style="color:#3B6D11;"></i></div>
+      <h3>GST and indirect tax</h3>
+      <p>Registration, GSTR-1/3B/9/9C filing, ITC reconciliation, export refunds, GST audit, and representation before GST authorities.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#FAEEDA;"><i class="ti ti-globe" style="color:#854F0B;"></i></div>
+      <h3>Transfer pricing</h3>
+      <p>Form 3CEB, master file, local file, CbCR documentation, benchmarking, and APA applications for cross-border entities.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#EEEDFE;"><i class="ti ti-building" style="color:#534AB7;"></i></div>
+      <h3>Business setup and secretarial</h3>
+      <p>Pvt. Ltd., LLP, OPC incorporation, DPIIT recognition, ROC filings, board minutes, and MCA annual compliance.</p>
+    </div>
+  </div>
+  <div class="svc-note">
+    <i class="ti ti-star"></i>
+    <p>Our <strong>headline specialisations</strong> — Payroll, Accounting, Financial Advisory, Audit, Internal Audit, RCM, and Workflow Design — are where we go deepest and deliver the most measurable impact for our clients.</p>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <p class="sec-label">Our people</p>
+  <h2>A team of 20+ dedicated professionals</h2>
+  <p>CAs, CMAs, CSs, indirect tax experts, and financial advisors — all working together from our New Delhi office.</p>
+
+  <div class="partner-card">
+    <div class="partner-header">
+      <div class="avatar">HM</div>
+      <div class="partner-info">
+        <div class="partner-name-row">
+          <p class="partner-name">CA Himanshu Mittal</p>
+          <span class="gold-badge">Managing Partner</span>
+        </div>
+        <p class="partner-bio">CA Himanshu Mittal is the Managing Partner and founder of Mittal Himanshu &amp; Co. With over 5 years of distinguished experience, he leads the firm's practice across direct taxation, GST, statutory audit, payroll compliance, internal audit, and financial advisory. His cross-sector exposure — spanning startups, SMEs, corporates, and multinational organisations — enables him to deliver both compliance rigour and strategic financial insight. Previously Finance Manager at Inventus Law Advisors LLP, he combines deep technical expertise with a client-first approach that defines the firm's identity.</p>
+        <div class="tag-list">
+          <span class="tag">Payroll compliance</span>
+          <span class="tag">Financial advisory</span>
+          <span class="tag">GST and RCM</span>
+          <span class="tag">Statutory audit</span>
+          <span class="tag">Internal audit</span>
+          <span class="tag">Transfer pricing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="partner-card">
+    <div class="partner-header">
+      <div class="avatar">RA</div>
+      <div class="partner-info">
+        <div class="partner-name-row">
+          <p class="partner-name">CA Rahul Aswal</p>
+          <span class="gold-badge">Partner</span>
+        </div>
+        <p class="partner-bio">CA Rahul Aswal is a Partner at Mittal Himanshu &amp; Co., bringing extensive experience across direct tax, GST, and statutory audit engagements. His depth of knowledge spans complex tax assessments, ITC reconciliation, and audit planning for clients ranging from SMEs to large corporates. Known for his sharp analytical approach and practical problem-solving, CA Aswal plays a pivotal role in managing the firm's most demanding client relationships and ensuring the highest standards of technical delivery across every engagement.</p>
+        <div class="tag-list">
+          <span class="tag">Direct taxation</span>
+          <span class="tag">GST compliance</span>
+          <span class="tag">Statutory audit</span>
+          <span class="tag">Tax assessments</span>
+          <span class="tag">ITC reconciliation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="advisor-card">
+    <div class="partner-header">
+      <div class="avatar sm">RK</div>
+      <div class="partner-info">
+        <div class="partner-name-row">
+          <p class="partner-name" style="font-size:15px;">CA Rajeev Kumar</p>
+          <span class="gray-badge">Senior Advisor</span>
+        </div>
+        <p class="partner-bio">A highly experienced Chartered Accountant and senior industry professional, CA Rajeev Kumar serves as a Senior Advisor to Mittal Himanshu &amp; Co. With decades of expertise spanning audit, financial strategy, corporate governance, and regulatory compliance, CA Kumar brings a level of senior-level thinking that enriches the firm's advisory practice. His association with the firm ensures that our most complex and high-stakes client engagements benefit from seasoned oversight, strategic clarity, and the kind of institutional wisdom that only comes with years at the forefront of the profession.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="wider-team-label">Our wider team</p>
+  <div class="team-grid">
+    <div class="team-mini">
+      <div class="mini-avatar">MC</div>
+      <div class="mini-info"><p>Manisha Chauhan</p><p>Company Secretary</p><p>ROC filings, corporate governance, and secretarial support.</p></div>
+    </div>
+    <div class="team-mini">
+      <div class="mini-avatar">YM</div>
+      <div class="mini-info"><p>Yogesh Mathur</p><p>Financial Expert</p><p>Financial planning, analysis, and growth advisory.</p></div>
+    </div>
+    <div class="team-mini">
+      <div class="mini-avatar">RC</div>
+      <div class="mini-info"><p>Ravi Chauhan</p><p>Chartered Accountant</p><p>Business advisory and end-to-end compliance management.</p></div>
+    </div>
+    <div class="team-mini">
+      <div class="mini-avatar">SP</div>
+      <div class="mini-info"><p>Supriya Patni</p><p>Indirect Tax Expert</p><p>GST registration, filing, audits, and RCM advisory.</p></div>
+    </div>
+    <div class="team-mini">
+      <div class="mini-avatar">VM</div>
+      <div class="mini-info"><p>Vikas Mandal</p><p>Chartered Accountant</p><p>Transfer pricing and tax strategy optimisation.</p></div>
+    </div>
+    <div class="team-mini">
+      <div class="mini-avatar">VS</div>
+      <div class="mini-info"><p>Varun Singh</p><p>Finance Professional</p><p>Bookkeeping, accounts management, and statutory compliance.</p></div>
+    </div>
+    <div class="more-card">
+      <p>+ Additional professionals across tax, audit, and advisory</p>
+    </div>
+  </div>
+</section>
+
+<section class="industries" id="industries">
+  <p class="sec-label" style="color:rgba(255,255,255,0.35);">Industries served</p>
+  <h2>Deep expertise across sectors</h2>
+  <p>From manufacturing to healthcare, startups to multinationals — we bring sector-specific compliance and advisory depth.</p>
+  <div class="ind-grid">
+    <div class="ind-card"><i class="ti ti-code"></i><h4>Technology and IT</h4><p>SaaS, software, IT services</p></div>
+    <div class="ind-card"><i class="ti ti-shopping-cart"></i><h4>E-commerce and retail</h4><p>D2C brands, marketplaces</p></div>
+    <div class="ind-card"><i class="ti ti-tool"></i><h4>Manufacturing and trading</h4><p>Industrial, import/export</p></div>
+    <div class="ind-card"><i class="ti ti-building-hospital"></i><h4>Healthcare</h4><p>Hospitals, pharma, diagnostics</p></div>
+    <div class="ind-card"><i class="ti ti-scale"></i><h4>Legal and professional</h4><p>Law firms, consulting</p></div>
+    <div class="ind-card"><i class="ti ti-coin"></i><h4>Banking and financial services</h4><p>NBFCs, fintech, broking</p></div>
+    <div class="ind-card"><i class="ti ti-rocket"></i><h4>Startups and venture</h4><p>DPIIT-recognised, VC-backed</p></div>
+    <div class="ind-card"><i class="ti ti-world"></i><h4>Multinationals</h4><p>Indian subsidiaries of global corps</p></div>
+    <div class="ind-card"><i class="ti ti-school"></i><h4>Education and NGOs</h4><p>Trusts, Section 8 companies</p></div>
+    <div class="ind-card"><i class="ti ti-building-store"></i><h4>Hospitality and travel</h4><p>Hotels, restaurants, tourism</p></div>
+  </div>
+  <div class="clients-bar">
+    <p class="lbl">Notable clients</p>
+    <div class="clients-list">
+      <span>Inventus Law Advisors LLP</span>
+      <span class="dot">·</span>
+      <span>Idemitsu Kosan India Pvt. Ltd.</span>
+      <span class="dot">·</span>
+      <span>EBZ Systec India Pvt. Ltd.</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="sec-label" style="text-align:center;">Contact</p>
+  <h2>Let's work together</h2>
+  <p>Reach out to begin the conversation — our team is ready to help.</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="svc-icon" style="background:#EAF3DE;margin:0 auto 12px;"><i class="ti ti-phone" style="color:#3B6D11;"></i></div>
+      <h4>Phone</h4>
+      <p><a href="tel:+919015283429">+91 90152 83429</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="svc-icon" style="background:#FAEEDA;margin:0 auto 12px;"><i class="ti ti-mail" style="color:#854F0B;"></i></div>
+      <h4>Email</h4>
+      <p><a href="mailto:hmittal256@gmail.com">hmittal256@gmail.com</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="svc-icon" style="background:#E6F1FB;margin:0 auto 12px;"><i class="ti ti-map-pin" style="color:#185FA5;"></i></div>
+      <h4>Office address</h4>
+      <p>RZ P 3/14, New Roshan Pura<br>Najafgarh, New Delhi — 110043</p>
+    </div>
+  </div>
+  <div class="contact-btn-wrap">
+    <a href="mailto:hmittal256@gmail.com" class="btn-gold" style="font-size:15px;padding:13px 32px;">Send us an email</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="ca-badge"><span>CA</span></div>
+      <div class="footer-brand-text">
+        <p>Mittal Himanshu &amp; Co.</p>
+        <p>Chartered Accountants</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <p>Office address</p>
+      <p>RZ P 3/14, New Roshan Pura, Najafgarh<br>New Delhi — 110043, India</p>
+    </div>
+    <div class="footer-col">
+      <p>Contact</p>
+      <p><a href="tel:+919015283429">+91 90152 83429</a></p>
+      <p><a href="mailto:hmittal256@gmail.com">hmittal256@gmail.com</a></p>
+    </div>
+    <div class="footer-col">
+      <p>Quick links</p>
+      <p><a href="#about">About</a></p>
+      <p><a href="#services">Services</a></p>
+      <p><a href="#team">Our team</a></p>
+      <p><a href="#contact">Contact</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Beyond Compliance. Driving Growth.</p>
+    <p>&copy; 2026 Mittal Himanshu &amp; Co. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
