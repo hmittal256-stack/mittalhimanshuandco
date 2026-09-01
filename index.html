@@ -247,6 +247,37 @@
     .tc-two-col { grid-template-columns: 1fr; }
     .tc-hero .amount { font-size: 27px; }
   }
+
+  /* TOOLS SECTION (tabbed) */
+  .tools-tabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; margin: 0 auto 28px; justify-content: center; }
+  .tools-tab-btn {
+    padding: 9px 16px; border: 1.5px solid var(--border); border-radius: 20px; background: #fff;
+    color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .tools-tab-btn:hover { border-color: var(--gold); color: var(--navy); }
+  .tools-tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .tools-panel { display: none; }
+  .tools-panel.active { display: block; }
+
+  /* GST calculator */
+  .gst-mode { display: flex; border: 1.5px solid var(--navy); border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+  .gst-mode button { flex: 1; padding: 12px; border: none; background: #fff; color: var(--navy); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .gst-mode button + button { border-left: 1.5px solid var(--navy); }
+  .gst-mode button.active { background: var(--navy); color: #fff; }
+  .rate-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .rate-pill {
+    padding: 8px 16px; border: 1.5px solid var(--border); border-radius: 20px; background: #fff;
+    color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .rate-pill.active { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+  /* Salary breakup bar */
+  .salary-bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; margin: 18px 0; }
+  .salary-bar span { display: block; height: 100%; }
+  .salary-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 4px; }
+  .salary-legend .item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+  .salary-legend .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -261,7 +292,7 @@
     <a href="#services">Services</a>
     <a href="#team">Our team</a>
     <a href="#industries">Industries</a>
-    <a href="#tax-calculator">Tax Calculator</a>
+    <a href="#tools">Tools</a>
     <a href="#contact">Contact</a>
   </div>
   <a href="#contact" class="btn-gold">Get in touch</a>
@@ -504,11 +535,21 @@
   </div>
 </section>
 
-<section class="tax-calc" id="tax-calculator">
-  <p class="sec-label">Free tool</p>
-  <h2>Income Tax Calculator</h2>
-  <p class="intro">Estimate your tax liability for FY 2025-26 (AY 2026-27) under the New and Old regimes.</p>
+<section class="tax-calc" id="tools">
+  <p class="sec-label">Free tools</p>
+  <h2>Financial calculators</h2>
+  <p class="intro">Quick estimates for tax, GST, HRA, TDS, and salary structuring — for FY 2025-26 (AY 2026-27).</p>
 
+  <div class="tools-tabs">
+    <button type="button" class="tools-tab-btn active" data-tool="tax">Income Tax</button>
+    <button type="button" class="tools-tab-btn" data-tool="gst">GST</button>
+    <button type="button" class="tools-tab-btn" data-tool="hra">HRA Exemption</button>
+    <button type="button" class="tools-tab-btn" data-tool="tds">TDS</button>
+    <button type="button" class="tools-tab-btn" data-tool="salary">Salary / CTC</button>
+  </div>
+
+  <!-- INCOME TAX PANEL -->
+  <div class="tools-panel active" id="panel-tax">
   <div class="tc-card">
     <div class="tc-regime">
       <button type="button" class="active" data-regime="new">New Regime</button>
@@ -583,6 +624,239 @@
       </div>
     </div>
   </div>
+  </div>
+
+  <!-- GST PANEL -->
+  <div class="tools-panel" id="panel-gst">
+  <div class="tc-card">
+    <div class="gst-mode">
+      <button type="button" class="active" data-gstmode="exclusive">Add GST</button>
+      <button type="button" data-gstmode="inclusive">Remove GST</button>
+    </div>
+    <p class="tc-note" id="gstModeNote">Enter an amount before GST — we'll add tax on top.</p>
+
+    <fieldset class="tc-fieldset">
+      <legend>Amount &amp; rate</legend>
+      <div class="tc-field">
+        <label for="gstAmount" id="gstAmountLabel">Amount (before GST)</label>
+        <div class="tc-row">
+          <span class="prefix">₹</span>
+          <input type="text" id="gstAmount" inputmode="numeric" placeholder="e.g. 10000">
+        </div>
+      </div>
+      <div class="tc-field">
+        <label>GST rate</label>
+        <div class="rate-pills" id="gstRatePills">
+          <button type="button" class="rate-pill" data-rate="5">5%</button>
+          <button type="button" class="rate-pill active" data-rate="12">12%</button>
+          <button type="button" class="rate-pill" data-rate="18">18%</button>
+          <button type="button" class="rate-pill" data-rate="28">28%</button>
+        </div>
+      </div>
+      <div class="tc-field">
+        <label for="gstCustomRate">Or enter a custom rate <span class="hint">(%)</span></label>
+        <input type="text" id="gstCustomRate" inputmode="numeric" placeholder="e.g. 3">
+      </div>
+    </fieldset>
+
+    <button type="button" class="tc-btn" id="gstCalcBtn">Calculate GST</button>
+
+    <div class="tc-results" id="gstResults">
+      <div class="tc-hero">
+        <p class="label" id="gstResultLabel">Total amount (incl. GST)</p>
+        <p class="amount" id="gstTotalOut">₹0</p>
+        <p class="sub">GST amount: <strong id="gstTaxOut">₹0</strong> · Rate applied: <strong id="gstRateOut">0%</strong></p>
+      </div>
+      <div class="tc-ledger">
+        <div class="tc-ledger-title">Breakup</div>
+        <div class="tc-lrow"><span>Base amount</span><span class="val" id="gstBaseOut">₹0</span></div>
+        <div class="tc-lrow"><span>CGST</span><span class="val" id="gstCgstOut">₹0</span></div>
+        <div class="tc-lrow"><span>SGST</span><span class="val" id="gstSgstOut">₹0</span></div>
+        <div class="tc-lrow total"><span>Total GST</span><span class="val" id="gstTotalTaxOut">₹0</span></div>
+      </div>
+      <div class="tc-disclaimer">
+        <strong>Note:</strong> Shown as an equal CGST + SGST split for intra-state supply. For inter-state supply, the same total applies as IGST. Applicable rate depends on the goods/service classification — confirm the correct HSN/SAC rate for your case.
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- HRA PANEL -->
+  <div class="tools-panel" id="panel-hra">
+  <div class="tc-card">
+    <fieldset class="tc-fieldset">
+      <legend>Salary details (monthly)</legend>
+      <div class="tc-two-col">
+        <div class="tc-field">
+          <label for="hraBasic">Basic salary</label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="hraBasic" inputmode="numeric" placeholder="e.g. 40000"></div>
+        </div>
+        <div class="tc-field">
+          <label for="hraDa">Dearness Allowance (DA) <span class="hint">(if part of retirement benefits)</span></label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="hraDa" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="tc-field">
+          <label for="hraReceived">HRA received</label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="hraReceived" inputmode="numeric" placeholder="e.g. 18000"></div>
+        </div>
+        <div class="tc-field">
+          <label for="hraRent">Rent paid</label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="hraRent" inputmode="numeric" placeholder="e.g. 20000"></div>
+        </div>
+      </div>
+      <div class="tc-field">
+        <label>City type</label>
+        <div class="gst-mode">
+          <button type="button" class="active" data-city="metro">Metro <span class="hint">(Delhi, Mumbai, Kolkata, Chennai)</span></button>
+          <button type="button" data-city="nonmetro">Non-metro</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="button" class="tc-btn" id="hraCalcBtn">Calculate HRA Exemption</button>
+
+    <div class="tc-results" id="hraResults">
+      <div class="tc-hero">
+        <p class="label">HRA exemption (per month)</p>
+        <p class="amount" id="hraExemptOut">₹0</p>
+        <p class="sub">Taxable HRA: <strong id="hraTaxableOut">₹0</strong> · Annual exemption: <strong id="hraAnnualOut">₹0</strong></p>
+      </div>
+      <div class="tc-ledger">
+        <div class="tc-ledger-title">Least of the three (per Income Tax rules)</div>
+        <div class="tc-lrow"><span>Actual HRA received</span><span class="val" id="hraOpt1">₹0</span></div>
+        <div class="tc-lrow"><span>Rent paid − 10% of salary</span><span class="val" id="hraOpt2">₹0</span></div>
+        <div class="tc-lrow"><span id="hraOpt3Label">50% of salary (metro)</span><span class="val" id="hraOpt3">₹0</span></div>
+        <div class="tc-lrow total"><span>Exempt HRA</span><span class="val" id="hraExemptTotal">₹0</span></div>
+      </div>
+      <div class="tc-disclaimer">
+        <strong>Note:</strong> "Salary" for this calculation means Basic + DA (if DA counts toward retirement benefits). This exemption is only available under the Old Tax Regime. Consult us if your pay structure includes commission tied to sales.
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- TDS PANEL -->
+  <div class="tools-panel" id="panel-tds">
+  <div class="tc-card">
+    <fieldset class="tc-fieldset">
+      <legend>Payment details</legend>
+      <div class="tc-field">
+        <label for="tdsType">Nature of payment</label>
+        <select id="tdsType">
+          <option value="194J" data-rate="10" data-threshold="30000">Professional / technical fees (Sec 194J)</option>
+          <option value="194C_ind" data-rate="1" data-threshold="30000">Contractor payment — individual/HUF (Sec 194C)</option>
+          <option value="194C_other" data-rate="2" data-threshold="30000">Contractor payment — company/firm (Sec 194C)</option>
+          <option value="194I_land" data-rate="10" data-threshold="240000">Rent — land/building (Sec 194I)</option>
+          <option value="194I_plant" data-rate="2" data-threshold="240000">Rent — plant/machinery (Sec 194I)</option>
+          <option value="194A" data-rate="10" data-threshold="40000">Interest (other than securities) (Sec 194A)</option>
+          <option value="194H" data-rate="5" data-threshold="20000">Commission or brokerage (Sec 194H)</option>
+          <option value="194Q" data-rate="0.1" data-threshold="5000000">Purchase of goods (Sec 194Q)</option>
+        </select>
+      </div>
+      <div class="tc-field">
+        <label for="tdsAmount">Payment amount <span class="hint">(for this transaction / financial year)</span></label>
+        <div class="tc-row">
+          <span class="prefix">₹</span>
+          <input type="text" id="tdsAmount" inputmode="numeric" placeholder="e.g. 50000">
+        </div>
+      </div>
+      <div class="tc-field">
+        <label for="tdsPan">
+          <input type="checkbox" id="tdsPan" checked style="width:auto;display:inline-block;margin-right:6px;">
+          Payee has furnished a valid PAN
+        </label>
+      </div>
+    </fieldset>
+
+    <button type="button" class="tc-btn" id="tdsCalcBtn">Calculate TDS</button>
+
+    <div class="tc-results" id="tdsResults">
+      <div class="tc-hero">
+        <p class="label">TDS to be deducted</p>
+        <p class="amount" id="tdsAmountOut">₹0</p>
+        <p class="sub">Rate applied: <strong id="tdsRateOut">0%</strong> · Net payable: <strong id="tdsNetOut">₹0</strong></p>
+      </div>
+      <div class="tc-ledger">
+        <div class="tc-ledger-title">Computation</div>
+        <div class="tc-lrow"><span>Gross payment</span><span class="val" id="tdsGrossOut">₹0</span></div>
+        <div class="tc-lrow"><span id="tdsThresholdRow">Threshold for this section</span><span class="val" id="tdsThresholdOut">₹0</span></div>
+        <div class="tc-lrow"><span>TDS rate applied</span><span class="val" id="tdsRateRow">0%</span></div>
+        <div class="tc-lrow total"><span>TDS amount</span><span class="val" id="tdsTotalOut">₹0</span></div>
+      </div>
+      <div class="tc-disclaimer">
+        <strong>Note:</strong> Rates shown are standard rates under the respective sections and assume a valid PAN is on file (20% flat rate applies without PAN, subject to the section). Actual applicability depends on aggregate payments during the year, payee category, and any applicable lower/nil deduction certificate. Please confirm with us before deducting.
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- SALARY / CTC PANEL -->
+  <div class="tools-panel" id="panel-salary">
+  <div class="tc-card">
+    <fieldset class="tc-fieldset">
+      <legend>Annual CTC</legend>
+      <div class="tc-field">
+        <label for="salCtc">Cost to Company (CTC), per annum</label>
+        <div class="tc-row">
+          <span class="prefix">₹</span>
+          <input type="text" id="salCtc" inputmode="numeric" placeholder="e.g. 1200000">
+        </div>
+      </div>
+      <div class="tc-two-col">
+        <div class="tc-field">
+          <label for="salBasicPct">Basic salary <span class="hint">(% of CTC, typical 40–50%)</span></label>
+          <input type="text" id="salBasicPct" inputmode="numeric" value="40">
+        </div>
+        <div class="tc-field">
+          <label for="salHraPct">HRA <span class="hint">(% of Basic, typical 40–50%)</span></label>
+          <input type="text" id="salHraPct" inputmode="numeric" value="50">
+        </div>
+      </div>
+      <div class="tc-field">
+        <label for="salBonus">Annual bonus / variable pay <span class="hint">(if included in CTC)</span></label>
+        <div class="tc-row"><span class="prefix">₹</span><input type="text" id="salBonus" inputmode="numeric" placeholder="0"></div>
+      </div>
+    </fieldset>
+
+    <button type="button" class="tc-btn" id="salCalcBtn">Calculate Breakup</button>
+
+    <div class="tc-results" id="salResults">
+      <div class="tc-hero">
+        <p class="label">Estimated monthly in-hand</p>
+        <p class="amount" id="salInhandOut">₹0</p>
+        <p class="sub">Annual in-hand: <strong id="salAnnualInhandOut">₹0</strong> · Total deductions: <strong id="salDedOut">₹0</strong></p>
+      </div>
+
+      <div class="salary-legend">
+        <span class="item"><span class="dot" style="background:#0C2340;"></span>Basic</span>
+        <span class="item"><span class="dot" style="background:#B8963E;"></span>HRA</span>
+        <span class="item"><span class="dot" style="background:#8AA4C4;"></span>Other allowances</span>
+        <span class="item"><span class="dot" style="background:#D9D2C2;"></span>PF + deductions</span>
+      </div>
+      <div class="salary-bar" id="salBar">
+        <span style="background:#0C2340;" id="salBarBasic"></span>
+        <span style="background:#B8963E;" id="salBarHra"></span>
+        <span style="background:#8AA4C4;" id="salBarOther"></span>
+        <span style="background:#D9D2C2;" id="salBarDed"></span>
+      </div>
+
+      <div class="tc-ledger">
+        <div class="tc-ledger-title">Annual breakup (estimate)</div>
+        <div class="tc-lrow"><span>Basic salary</span><span class="val" id="salBasicOut">₹0</span></div>
+        <div class="tc-lrow"><span>HRA</span><span class="val" id="salHraOut">₹0</span></div>
+        <div class="tc-lrow"><span>Other allowances (balance)</span><span class="val" id="salOtherOut">₹0</span></div>
+        <div class="tc-lrow"><span>Bonus / variable pay</span><span class="val" id="salBonusOut">₹0</span></div>
+        <div class="tc-lrow"><span>Employer PF contribution (12% of Basic, capped)</span><span class="val" id="salEmpPfOut">− ₹0</span></div>
+        <div class="tc-lrow"><span>Employee PF contribution (12% of Basic, capped)</span><span class="val" id="salEePfOut">− ₹0</span></div>
+        <div class="tc-lrow total"><span>Estimated annual in-hand</span><span class="val" id="salAnnualTotal">₹0</span></div>
+      </div>
+      <div class="tc-disclaimer">
+        <strong>Note:</strong> This is a simplified estimate using common industry splits (PF capped at ₹15,000 basic/month per statutory ceiling) and does not include income tax (TDS on salary), professional tax, gratuity, or other deductions specific to your employer's policy. For an accurate in-hand figure, use the Income Tax calculator alongside this one.
+      </div>
+    </div>
+  </div>
+  </div>
+
 </section>
 
 <section class="contact" id="contact">
@@ -634,7 +908,7 @@
       <p><a href="#about">About</a></p>
       <p><a href="#services">Services</a></p>
       <p><a href="#team">Our team</a></p>
-      <p><a href="#tax-calculator">Tax Calculator</a></p>
+      <p><a href="#tools">Tools</a></p>
       <p><a href="#contact">Contact</a></p>
     </div>
   </div>
@@ -794,6 +1068,224 @@
 
     document.getElementById('tcResults').classList.add('show');
     document.getElementById('tcResults').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+
+/* ===== TOOLS TAB SWITCHING ===== */
+(function(){
+  const tabBtns = document.querySelectorAll('.tools-tab-btn');
+  tabBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tabBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tools-panel').forEach(p=>p.classList.remove('active'));
+      document.getElementById('panel-' + btn.dataset.tool).classList.add('active');
+    });
+  });
+})();
+
+/* ===== SHARED HELPERS ===== */
+function toolsNum(id){
+  const el = document.getElementById(id);
+  if(!el) return 0;
+  const v = el.value.replace(/,/g,'').trim();
+  const n = parseFloat(v);
+  return isNaN(n) || n < 0 ? 0 : n;
+}
+function toolsFmtINR(n){
+  n = Math.round(n);
+  const isNeg = n < 0;
+  n = Math.abs(n);
+  const str = n.toString();
+  let last3 = str.substring(str.length - 3);
+  let other = str.substring(0, str.length - 3);
+  if(other !== '') last3 = ',' + last3;
+  const formatted = other.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last3;
+  return (isNeg ? '-' : '') + '₹' + formatted;
+}
+
+/* ===== GST CALCULATOR ===== */
+(function(){
+  let gstMode = 'exclusive';
+  let gstRate = 12;
+
+  const modeBtns = document.querySelectorAll('.gst-mode [data-gstmode]');
+  const modeNote = document.getElementById('gstModeNote');
+  const amountLabel = document.getElementById('gstAmountLabel');
+  modeBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      modeBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      gstMode = btn.dataset.gstmode;
+      if(gstMode === 'exclusive'){
+        modeNote.textContent = "Enter an amount before GST — we'll add tax on top.";
+        amountLabel.textContent = 'Amount (before GST)';
+      } else {
+        modeNote.textContent = "Enter an amount that already includes GST — we'll extract the tax.";
+        amountLabel.textContent = 'Amount (including GST)';
+      }
+    });
+  });
+
+  const ratePills = document.querySelectorAll('#gstRatePills .rate-pill');
+  const customRateInput = document.getElementById('gstCustomRate');
+  ratePills.forEach(pill=>{
+    pill.addEventListener('click', ()=>{
+      ratePills.forEach(p=>p.classList.remove('active'));
+      pill.classList.add('active');
+      gstRate = parseFloat(pill.dataset.rate);
+      customRateInput.value = '';
+    });
+  });
+  customRateInput.addEventListener('input', ()=>{
+    const v = parseFloat(customRateInput.value);
+    if(!isNaN(v) && v >= 0){
+      ratePills.forEach(p=>p.classList.remove('active'));
+      gstRate = v;
+    }
+  });
+
+  document.getElementById('gstCalcBtn').addEventListener('click', ()=>{
+    const amount = toolsNum('gstAmount');
+    let base, gstTax, total;
+
+    if(gstMode === 'exclusive'){
+      base = amount;
+      gstTax = base * gstRate / 100;
+      total = base + gstTax;
+      document.getElementById('gstResultLabel').textContent = 'Total amount (incl. GST)';
+      document.getElementById('gstTotalOut').textContent = toolsFmtINR(total);
+    } else {
+      total = amount;
+      base = total / (1 + gstRate / 100);
+      gstTax = total - base;
+      document.getElementById('gstResultLabel').textContent = 'Base amount (excl. GST)';
+      document.getElementById('gstTotalOut').textContent = toolsFmtINR(base);
+    }
+
+    document.getElementById('gstTaxOut').textContent = toolsFmtINR(gstTax);
+    document.getElementById('gstRateOut').textContent = gstRate + '%';
+    document.getElementById('gstBaseOut').textContent = toolsFmtINR(base);
+    document.getElementById('gstCgstOut').textContent = toolsFmtINR(gstTax / 2);
+    document.getElementById('gstSgstOut').textContent = toolsFmtINR(gstTax / 2);
+    document.getElementById('gstTotalTaxOut').textContent = toolsFmtINR(gstTax);
+
+    document.getElementById('gstResults').classList.add('show');
+    document.getElementById('gstResults').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+
+/* ===== HRA EXEMPTION CALCULATOR ===== */
+(function(){
+  let hraCity = 'metro';
+  const cityBtns = document.querySelectorAll('.gst-mode [data-city]');
+  cityBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      cityBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      hraCity = btn.dataset.city;
+    });
+  });
+
+  document.getElementById('hraCalcBtn').addEventListener('click', ()=>{
+    const basic = toolsNum('hraBasic');
+    const da = toolsNum('hraDa');
+    const hraReceived = toolsNum('hraReceived');
+    const rent = toolsNum('hraRent');
+    const salary = basic + da;
+    const cityPct = hraCity === 'metro' ? 50 : 40;
+
+    const opt1 = hraReceived;
+    const opt2 = Math.max(0, rent - (0.10 * salary));
+    const opt3 = salary * cityPct / 100;
+    const exempt = Math.max(0, Math.min(opt1, opt2, opt3));
+    const taxable = Math.max(0, hraReceived - exempt);
+
+    document.getElementById('hraExemptOut').textContent = toolsFmtINR(exempt);
+    document.getElementById('hraTaxableOut').textContent = toolsFmtINR(taxable);
+    document.getElementById('hraAnnualOut').textContent = toolsFmtINR(exempt * 12);
+    document.getElementById('hraOpt1').textContent = toolsFmtINR(opt1);
+    document.getElementById('hraOpt2').textContent = toolsFmtINR(opt2);
+    document.getElementById('hraOpt3Label').textContent = cityPct + '% of salary (' + (hraCity === 'metro' ? 'metro' : 'non-metro') + ')';
+    document.getElementById('hraOpt3').textContent = toolsFmtINR(opt3);
+    document.getElementById('hraExemptTotal').textContent = toolsFmtINR(exempt);
+
+    document.getElementById('hraResults').classList.add('show');
+    document.getElementById('hraResults').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+
+/* ===== TDS CALCULATOR ===== */
+(function(){
+  document.getElementById('tdsCalcBtn').addEventListener('click', ()=>{
+    const select = document.getElementById('tdsType');
+    const selectedOption = select.options[select.selectedIndex];
+    let rate = parseFloat(selectedOption.dataset.rate);
+    const threshold = parseFloat(selectedOption.dataset.threshold);
+    const amount = toolsNum('tdsAmount');
+    const hasPan = document.getElementById('tdsPan').checked;
+
+    if(!hasPan) rate = 20;
+
+    const belowThreshold = amount < threshold;
+    const tdsAmount = belowThreshold ? 0 : (amount * rate / 100);
+    const net = amount - tdsAmount;
+
+    document.getElementById('tdsAmountOut').textContent = toolsFmtINR(tdsAmount);
+    document.getElementById('tdsRateOut').textContent = (belowThreshold ? 0 : rate) + '%';
+    document.getElementById('tdsNetOut').textContent = toolsFmtINR(net);
+    document.getElementById('tdsGrossOut').textContent = toolsFmtINR(amount);
+    document.getElementById('tdsThresholdOut').textContent = toolsFmtINR(threshold) + (belowThreshold ? ' (below threshold — no TDS)' : '');
+    document.getElementById('tdsRateRow').textContent = (belowThreshold ? 0 : rate) + '%' + (!hasPan ? ' (no PAN — higher rate)' : '');
+    document.getElementById('tdsTotalOut').textContent = toolsFmtINR(tdsAmount);
+
+    document.getElementById('tdsResults').classList.add('show');
+    document.getElementById('tdsResults').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+
+/* ===== SALARY / CTC BREAKUP CALCULATOR ===== */
+(function(){
+  document.getElementById('salCalcBtn').addEventListener('click', ()=>{
+    const ctc = toolsNum('salCtc');
+    const basicPct = toolsNum('salBasicPct') || 40;
+    const hraPct = toolsNum('salHraPct') || 50;
+    const bonus = toolsNum('salBonus');
+
+    const fixedCtc = Math.max(0, ctc - bonus);
+    const basic = fixedCtc * basicPct / 100;
+    const hra = basic * hraPct / 100;
+
+    const pfWageBase = Math.min(basic, 15000 * 12); // statutory ceiling ₹15,000/month
+    const employerPf = pfWageBase * 0.12;
+    const employeePf = pfWageBase * 0.12;
+
+    const other = Math.max(0, fixedCtc - basic - hra - employerPf);
+    const totalDeductions = employeePf; // employer PF doesn't reduce in-hand, employee PF does
+    const annualInhand = fixedCtc - employerPf - employeePf + bonus;
+    const monthlyInhand = annualInhand / 12;
+
+    document.getElementById('salInhandOut').textContent = toolsFmtINR(monthlyInhand);
+    document.getElementById('salAnnualInhandOut').textContent = toolsFmtINR(annualInhand);
+    document.getElementById('salDedOut').textContent = toolsFmtINR(employerPf + employeePf);
+
+    document.getElementById('salBasicOut').textContent = toolsFmtINR(basic);
+    document.getElementById('salHraOut').textContent = toolsFmtINR(hra);
+    document.getElementById('salOtherOut').textContent = toolsFmtINR(other);
+    document.getElementById('salBonusOut').textContent = toolsFmtINR(bonus);
+    document.getElementById('salEmpPfOut').textContent = '− ' + toolsFmtINR(employerPf);
+    document.getElementById('salEePfOut').textContent = '− ' + toolsFmtINR(employeePf);
+    document.getElementById('salAnnualTotal').textContent = toolsFmtINR(annualInhand);
+
+    // Visual bar (proportions of fixedCtc)
+    const total = Math.max(1, fixedCtc);
+    document.getElementById('salBarBasic').style.width = (basic/total*100) + '%';
+    document.getElementById('salBarHra').style.width = (hra/total*100) + '%';
+    document.getElementById('salBarOther').style.width = (other/total*100) + '%';
+    document.getElementById('salBarDed').style.width = ((employerPf+employeePf)/total*100) + '%';
+
+    document.getElementById('salResults').classList.add('show');
+    document.getElementById('salResults').scrollIntoView({behavior:'smooth', block:'start'});
   });
 })();
 </script>
