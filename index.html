@@ -197,6 +197,56 @@
     .stat-item:nth-child(4), .stat-item:nth-child(5) { border-top: 1px solid rgba(184,150,62,0.2); }
     footer { padding: 32px 20px; }
   }
+
+  /* TAX CALCULATOR */
+  .tax-calc { background: var(--off-white); }
+  .tax-calc h2 { font-size: 28px; font-weight: 600; text-align: center; margin-bottom: 8px; }
+  .tax-calc > .sec-label { text-align: center; }
+  .tax-calc > p.intro { font-size: 15px; color: var(--text-secondary); text-align: center; margin-bottom: 36px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .tc-card { max-width: 640px; margin: 0 auto; background: #fff; border: 0.5px solid var(--border); border-radius: 12px; padding: 32px; }
+  .tc-regime { display: flex; border: 1.5px solid var(--navy); border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
+  .tc-regime button { flex: 1; padding: 12px; border: none; background: #fff; color: var(--navy); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .tc-regime button + button { border-left: 1.5px solid var(--navy); }
+  .tc-regime button.active { background: var(--navy); color: #fff; }
+  .tc-note { font-size: 12px; color: var(--text-muted); margin: 8px 0 24px; }
+  .tc-field { margin-bottom: 16px; }
+  .tc-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .tc-field label .hint { font-weight: 400; color: var(--text-muted); font-size: 11.5px; }
+  .tc-row { position: relative; }
+  .tc-row .prefix { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; }
+  .tc-card input[type="text"], .tc-card select {
+    width: 100%; padding: 11px 13px 11px 28px; border: 1.5px solid var(--border); border-radius: 6px;
+    font-family: inherit; font-size: 15px; color: var(--text-primary); background: #fff;
+  }
+  .tc-card select { padding-left: 13px; appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18'%3E%3Cpath fill='%23888' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; }
+  .tc-card input:focus, .tc-card select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-pale); }
+  .tc-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tc-fieldset { border: 1.5px solid var(--border); border-radius: 8px; padding: 16px 16px 2px; margin: 0 0 22px; }
+  .tc-fieldset legend { font-size: 13px; font-weight: 600; color: var(--navy); padding: 0 6px; }
+  .tc-btn { width: 100%; padding: 14px; background: var(--gold); color: #fff; border: none; border-radius: 6px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 2px; }
+  .tc-btn:hover { background: #9c7e30; }
+  .tc-results { display: none; margin-top: 28px; }
+  .tc-results.show { display: block; }
+  .tc-hero { background: var(--navy); color: #fff; border-radius: 10px; padding: 24px 22px; margin-bottom: 18px; }
+  .tc-hero .label { font-size: 12px; color: rgba(255,255,255,0.6); margin: 0 0 6px; }
+  .tc-hero .amount { font-size: 34px; font-weight: 700; margin: 0; line-height: 1.1; }
+  .tc-hero .sub { margin: 10px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.6); }
+  .tc-hero .sub strong { color: #fff; }
+  .tc-ledger { border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .tc-ledger-title { font-size: 14px; font-weight: 600; color: var(--navy); padding: 12px 16px; background: var(--light-gray); border-bottom: 1.5px solid var(--border); }
+  .tc-lrow { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+  .tc-lrow:last-child { border-bottom: none; }
+  .tc-lrow.total { background: var(--light-gray); font-weight: 700; }
+  .tc-lrow .slab { color: var(--text-muted); font-size: 11.5px; display: block; margin-top: 2px; }
+  .tc-lrow .val { font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 10px; }
+  .tc-disclaimer { margin-top: 20px; padding: 14px 16px; background: var(--light-gray); border-left: 3px solid var(--gold); border-radius: 4px; font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  @media (max-width: 560px) {
+    .tc-card { padding: 22px 18px; }
+    .tc-two-col { grid-template-columns: 1fr; }
+    .tc-hero .amount { font-size: 27px; }
+  }
 </style>
 </head>
 <body>
@@ -211,6 +261,7 @@
     <a href="#services">Services</a>
     <a href="#team">Our team</a>
     <a href="#industries">Industries</a>
+    <a href="#tax-calculator">Tax Calculator</a>
     <a href="#contact">Contact</a>
   </div>
   <a href="#contact" class="btn-gold">Get in touch</a>
@@ -453,6 +504,87 @@
   </div>
 </section>
 
+<section class="tax-calc" id="tax-calculator">
+  <p class="sec-label">Free tool</p>
+  <h2>Income Tax Calculator</h2>
+  <p class="intro">Estimate your tax liability for FY 2025-26 (AY 2026-27) under the New and Old regimes.</p>
+
+  <div class="tc-card">
+    <div class="tc-regime">
+      <button type="button" class="active" data-regime="new">New Regime</button>
+      <button type="button" data-regime="old">Old Regime</button>
+    </div>
+    <p class="tc-note" id="tcRegimeNote">Default regime from AY 2024-25 onward. Lower rates, fewer deductions.</p>
+
+    <fieldset class="tc-fieldset">
+      <legend>Your details</legend>
+      <div class="tc-field">
+        <label for="tcAge">Age category</label>
+        <select id="tcAge">
+          <option value="below60">Below 60 years</option>
+          <option value="senior">60 to 79 years (Senior Citizen)</option>
+          <option value="supersenior">80 years and above (Super Senior Citizen)</option>
+        </select>
+      </div>
+      <div class="tc-field">
+        <label for="tcIncome">Gross annual income <span class="hint">(before deductions)</span></label>
+        <div class="tc-row">
+          <span class="prefix">₹</span>
+          <input type="text" id="tcIncome" inputmode="numeric" placeholder="e.g. 1200000">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="tc-fieldset" id="tcDeductionsBlock">
+      <legend>Deductions &amp; exemptions (Old Regime only)</legend>
+      <div class="tc-two-col">
+        <div class="tc-field">
+          <label for="tcDed80c">Section 80C <span class="hint">(max ₹1,50,000)</span></label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="tcDed80c" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="tc-field">
+          <label for="tcDed80d">Section 80D <span class="hint">(health insurance)</span></label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="tcDed80d" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="tc-field">
+          <label for="tcHra">HRA exemption</label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="tcHra" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="tc-field">
+          <label for="tcHomeloan">Home loan interest <span class="hint">(Sec 24b, max ₹2,00,000)</span></label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="tcHomeloan" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="tc-field">
+          <label for="tcOther80">Other deductions <span class="hint">(80E, 80G, NPS 80CCD(1B), etc.)</span></label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="tcOther80" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="tc-field">
+          <label for="tcStded">Standard deduction</label>
+          <div class="tc-row"><span class="prefix">₹</span><input type="text" id="tcStded" inputmode="numeric" value="50000"></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="button" class="tc-btn" id="tcCalcBtn">Calculate Tax</button>
+
+    <div class="tc-results" id="tcResults">
+      <div class="tc-hero">
+        <p class="label">Total tax payable</p>
+        <p class="amount" id="tcTotalTax">₹0</p>
+        <p class="sub">Effective tax rate: <strong id="tcEffRate">0%</strong> · Taxable income: <strong id="tcTaxableOut">₹0</strong></p>
+      </div>
+      <div class="tc-ledger">
+        <div class="tc-ledger-title">Computation of tax</div>
+        <div id="tcLedgerBody"></div>
+        <div class="tc-lrow total"><span>Total tax (incl. cess)</span><span class="val" id="tcLedgerTotal">₹0</span></div>
+      </div>
+      <div class="tc-disclaimer">
+        <strong>Note:</strong> This is an estimate based on published FY 2025-26 (AY 2026-27) slab rates, for general guidance only. It does not cover every deduction, exemption, or surcharge nuance. Please contact us for a computation tailored to your situation.
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <p class="sec-label" style="text-align:center;">Contact</p>
   <h2>Let's work together</h2>
@@ -502,6 +634,7 @@
       <p><a href="#about">About</a></p>
       <p><a href="#services">Services</a></p>
       <p><a href="#team">Our team</a></p>
+      <p><a href="#tax-calculator">Tax Calculator</a></p>
       <p><a href="#contact">Contact</a></p>
     </div>
   </div>
@@ -511,5 +644,158 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  let tcRegime = 'new';
+  const tcNote = document.getElementById('tcRegimeNote');
+  const tcDedBlock = document.getElementById('tcDeductionsBlock');
+
+  document.querySelectorAll('.tc-regime button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tc-regime button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      tcRegime = btn.dataset.regime;
+      if(tcRegime === 'new'){
+        tcNote.textContent = 'Default regime from AY 2024-25 onward. Lower rates, fewer deductions.';
+        tcDedBlock.style.opacity = '0.45';
+        tcDedBlock.style.pointerEvents = 'none';
+      } else {
+        tcNote.textContent = 'Optional regime. Higher rates but allows deductions like 80C, 80D, HRA, home loan interest.';
+        tcDedBlock.style.opacity = '1';
+        tcDedBlock.style.pointerEvents = 'auto';
+      }
+    });
+  });
+  tcDedBlock.style.opacity = '0.45';
+  tcDedBlock.style.pointerEvents = 'none';
+
+  function tcNum(id){
+    const v = document.getElementById(id).value.replace(/,/g,'').trim();
+    const n = parseFloat(v);
+    return isNaN(n) || n < 0 ? 0 : n;
+  }
+
+  function tcFmtINR(n){
+    n = Math.round(n);
+    const isNeg = n < 0;
+    n = Math.abs(n);
+    const str = n.toString();
+    let last3 = str.substring(str.length - 3);
+    let other = str.substring(0, str.length - 3);
+    if(other !== '') last3 = ',' + last3;
+    const formatted = other.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last3;
+    return (isNeg ? '-' : '') + '₹' + formatted;
+  }
+
+  const TC_NEW_SLABS = [
+    {upto: 400000, rate: 0},
+    {upto: 800000, rate: 5},
+    {upto: 1200000, rate: 10},
+    {upto: 1600000, rate: 15},
+    {upto: 2000000, rate: 20},
+    {upto: 2400000, rate: 25},
+    {upto: Infinity, rate: 30}
+  ];
+
+  function tcOldSlabsFor(age){
+    if(age === 'supersenior'){
+      return [{upto: 500000, rate: 0},{upto: 1000000, rate: 20},{upto: Infinity, rate: 30}];
+    } else if(age === 'senior'){
+      return [{upto: 300000, rate: 0},{upto: 500000, rate: 5},{upto: 1000000, rate: 20},{upto: Infinity, rate: 30}];
+    } else {
+      return [{upto: 250000, rate: 0},{upto: 500000, rate: 5},{upto: 1000000, rate: 20},{upto: Infinity, rate: 30}];
+    }
+  }
+
+  function tcComputeSlabTax(taxableIncome, slabs){
+    let tax = 0, lower = 0;
+    const breakdown = [];
+    for(const slab of slabs){
+      if(taxableIncome > lower){
+        const upper = Math.min(taxableIncome, slab.upto);
+        const chunk = upper - lower;
+        const chunkTax = chunk * slab.rate / 100;
+        if(chunk > 0){
+          breakdown.push({from: lower, to: (slab.upto === Infinity ? upper : slab.upto), rate: slab.rate, chunk, chunkTax});
+        }
+        tax += chunkTax;
+        lower = slab.upto;
+      } else break;
+    }
+    return {tax, breakdown};
+  }
+
+  document.getElementById('tcCalcBtn').addEventListener('click', ()=>{
+    const grossIncome = tcNum('tcIncome');
+    const age = document.getElementById('tcAge').value;
+    let taxableIncome, breakdown, grossTax, slabLabel;
+
+    if(tcRegime === 'new'){
+      const stdDed = 75000;
+      taxableIncome = Math.max(0, grossIncome - stdDed);
+      const result = tcComputeSlabTax(taxableIncome, TC_NEW_SLABS);
+      grossTax = result.tax; breakdown = result.breakdown; slabLabel = 'New Regime';
+      if(taxableIncome <= 1200000){ grossTax = 0; breakdown = breakdown.map(b => ({...b, chunkTax: 0})); }
+    } else {
+      const stdDed = tcNum('tcStded') || 50000;
+      const ded80c = Math.min(tcNum('tcDed80c'), 150000);
+      const ded80d = tcNum('tcDed80d');
+      const hra = tcNum('tcHra');
+      const homeloan = Math.min(tcNum('tcHomeloan'), 200000);
+      const other80 = tcNum('tcOther80');
+      const totalDed = stdDed + ded80c + ded80d + hra + homeloan + other80;
+      taxableIncome = Math.max(0, grossIncome - totalDed);
+      const slabs = tcOldSlabsFor(age);
+      const result = tcComputeSlabTax(taxableIncome, slabs);
+      grossTax = result.tax; breakdown = result.breakdown; slabLabel = 'Old Regime';
+      if(taxableIncome <= 500000){ grossTax = 0; breakdown = breakdown.map(b => ({...b, chunkTax: 0})); }
+    }
+
+    const cess = grossTax * 0.04;
+    const totalTax = grossTax + cess;
+    const effRate = grossIncome > 0 ? (totalTax / grossIncome * 100) : 0;
+
+    const ledgerBody = document.getElementById('tcLedgerBody');
+    ledgerBody.innerHTML = '';
+
+    const grossRow = document.createElement('div');
+    grossRow.className = 'tc-lrow';
+    grossRow.innerHTML = `<span>Gross annual income</span><span class="val">${tcFmtINR(grossIncome)}</span>`;
+    ledgerBody.appendChild(grossRow);
+
+    const dedRow = document.createElement('div');
+    dedRow.className = 'tc-lrow';
+    dedRow.innerHTML = `<span>Total deductions (${slabLabel})</span><span class="val">− ${tcFmtINR(grossIncome - taxableIncome)}</span>`;
+    ledgerBody.appendChild(dedRow);
+
+    const taxableRow = document.createElement('div');
+    taxableRow.className = 'tc-lrow';
+    taxableRow.innerHTML = `<span><strong>Net taxable income</strong></span><span class="val"><strong>${tcFmtINR(taxableIncome)}</strong></span>`;
+    ledgerBody.appendChild(taxableRow);
+
+    breakdown.forEach(b=>{
+      if(b.rate === 0) return;
+      const row = document.createElement('div');
+      row.className = 'tc-lrow';
+      const toLabel = b.to === Infinity ? 'above' : tcFmtINR(b.to);
+      row.innerHTML = `<span>Tax @ ${b.rate}%<span class="slab">${tcFmtINR(b.from)} – ${toLabel}</span></span><span class="val">${tcFmtINR(b.chunkTax)}</span>`;
+      ledgerBody.appendChild(row);
+    });
+
+    const cessRow = document.createElement('div');
+    cessRow.className = 'tc-lrow';
+    cessRow.innerHTML = `<span>Health &amp; Education Cess @ 4%</span><span class="val">${tcFmtINR(cess)}</span>`;
+    ledgerBody.appendChild(cessRow);
+
+    document.getElementById('tcLedgerTotal').textContent = tcFmtINR(totalTax);
+    document.getElementById('tcTotalTax').textContent = tcFmtINR(totalTax);
+    document.getElementById('tcEffRate').textContent = effRate.toFixed(2) + '%';
+    document.getElementById('tcTaxableOut').textContent = tcFmtINR(taxableIncome);
+
+    document.getElementById('tcResults').classList.add('show');
+    document.getElementById('tcResults').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+</script>
 </body>
 </html>
